@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/vite-env.d.ts","./src/components/desktoppet.tsx","./src/components/webdashboard.tsx","./src/components/workspaceshell.tsx","./src/context/aicontext.tsx","./src/context/audiostreamcontext.tsx","./src/context/mcpcontext.tsx","./src/lib/db.ts"],"version":"6.0.3"}

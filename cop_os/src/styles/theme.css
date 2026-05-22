@@ -1,0 +1,410 @@
+/* ============================================
+   Minimal AI Workspace Theme for COP_OS
+   ============================================ */
+
+/* Import clean, professional fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* ============================================
+   Root Variables & Theme Configuration
+   ============================================ */
+:root {
+  --color-background: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-elevated: #f9fafb;
+  --color-border: #e5e7eb;
+  --color-border-subtle: #f3f4f6;
+
+  --color-text-primary: #111827;
+  --color-text-secondary: #4b5563;
+  --color-text-tertiary: #6b7280;
+  --color-text-muted: #9ca3af;
+
+  --color-hover: #f3f4f6;
+  --color-active: #e5e7eb;
+  --color-focus: #3b82f6;
+
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-error: #ef4444;
+  --color-info: #3b82f6;
+
+  --spacing-unit: 0.25rem;
+  --transition-fast: 100ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  --border-width: 1px;
+  --border-width-thick: 2px;
+  --shadow-tint: 0, 0, 0;
+}
+
+/* ============================================
+   Global Styles & Resets
+   ============================================ */
+* {
+  box-sizing: border-box;
+  border-color: var(--color-border);
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--color-background);
+  color: var(--color-text-primary);
+  line-height: 1.5;
+  position: relative;
+  overflow-x: hidden;
+  font-family: 'Inter', -apple-system, sans-serif;
+}
+
+/* ============================================
+   Minimal Typography Enhancements
+   ============================================ */
+.text-display {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Replaced gradient with a solid, professional primary blue */
+.text-gradient {
+  color: var(--color-info);
+}
+
+/* ============================================
+   Clean Component Styles (Replacing Glass/Gradients)
+   ============================================ */
+.glass-surface {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid var(--color-border);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.glass-surface-dark {
+  background: rgba(17, 24, 39, 0.95);
+  border: 1px solid var(--color-border);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+}
+
+.card-elevated {
+  @apply bg-white rounded-xl;
+  border: 1px solid var(--color-border);
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+  transition: box-shadow var(--transition-base);
+}
+
+.card-elevated:hover {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.card-interactive {
+  @apply bg-white rounded-xl p-6;
+  border: 1px solid var(--color-border);
+  transition: all var(--transition-fast);
+  cursor: pointer;
+}
+
+.card-interactive:hover {
+  border-color: var(--color-focus);
+  background: var(--color-hover);
+}
+
+/* ============================================
+   Button Styles (Flat & Professional)
+   ============================================ */
+.btn-premium {
+  @apply inline-flex items-center justify-center px-4 py-2 rounded-lg font-medium;
+  background: var(--color-info);
+  color: white;
+  transition: background var(--transition-fast);
+}
+
+.btn-premium:hover {
+  background: #2563eb;
+}
+
+.btn-premium:active {
+  background: #1d4ed8;
+}
+
+.btn-glass {
+  @apply inline-flex items-center justify-center px-4 py-2 rounded-lg font-medium;
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-primary);
+  transition: all var(--transition-fast);
+}
+
+.btn-glass:hover {
+  background: var(--color-hover);
+}
+
+.btn-outline {
+  @apply inline-flex items-center justify-center px-4 py-2 rounded-lg font-medium;
+  background: transparent;
+  border: 1px solid var(--color-border);
+  color: var(--color-text-primary);
+  transition: all var(--transition-fast);
+}
+
+.btn-outline:hover {
+  border-color: var(--color-text-muted);
+  background: var(--color-hover);
+}
+
+/* ============================================
+   Input & Form Styles
+   ============================================ */
+.input-elevated {
+  @apply w-full px-4 py-2.5 rounded-lg;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-primary);
+  font-size: 0.875rem;
+  transition: all var(--transition-fast);
+}
+
+.input-elevated:focus {
+  outline: none;
+  border-color: var(--color-focus);
+  box-shadow: 0 0 0 1px var(--color-focus);
+}
+
+.input-elevated::placeholder {
+  color: var(--color-text-muted);
+}
+
+/* ============================================
+   Navigation Components
+   ============================================ */
+.nav-item-premium {
+  @apply relative flex items-center px-3 py-2 rounded-lg;
+  color: var(--color-text-secondary);
+  transition: all var(--transition-fast);
+  font-weight: 500;
+  font-size: 0.875rem;
+}
+
+.nav-item-premium:hover {
+  color: var(--color-text-primary);
+  background: var(--color-hover);
+}
+
+.nav-item-premium.active {
+  color: var(--color-text-primary);
+  background: var(--color-active);
+}
+
+/* ============================================
+   Badge & Status Components
+   ============================================ */
+.badge-premium {
+  @apply inline-flex items-center px-2 py-0.5 rounded text-xs font-medium;
+  background: var(--color-hover);
+  color: var(--color-text-secondary);
+  border: 1px solid var(--color-border);
+}
+
+.status-indicator {
+  @apply relative inline-flex h-2.5 w-2.5 rounded-full;
+}
+
+.status-indicator.online {
+  @apply bg-green-500;
+}
+
+.status-indicator.offline {
+  @apply bg-gray-400;
+}
+
+/* ============================================
+   Loading & Skeleton States
+   ============================================ */
+.skeleton {
+  @apply relative overflow-hidden bg-gray-200 rounded-lg;
+}
+
+.skeleton::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.4) 50%,
+    transparent 100%
+  );
+  animation: shimmer 1.5s linear infinite;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* ============================================
+   Scrollbar Styling
+   ============================================ */
+.scrollbar-elegant {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+}
+
+.scrollbar-elegant::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.scrollbar-elegant::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-elegant::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 3px;
+}
+
+.scrollbar-elegant::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-muted);
+}
+
+/* ============================================
+   Accessibility Enhancements
+   ============================================ */
+.focus-visible:focus {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 1px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* ============================================
+   Dark Mode
+   ============================================ */
+:root.dark {
+  --color-background: #0f1115;
+  --color-surface: #17191e;
+  --color-surface-elevated: #1e2027;
+  --color-border: #2a2d36;
+  --color-border-subtle: #1e2027;
+
+  --color-text-primary: #f9fafb;
+  --color-text-secondary: #9ca3af;
+  --color-text-tertiary: #6b7280;
+  --color-text-muted: #4b5563;
+
+  --color-hover: #262933;
+  --color-active: #313542;
+  --color-focus: #3b82f6;
+
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-error: #ef4444;
+  --color-info: #3b82f6;
+}
+
+/* Override component colors for dark mode */
+:root.dark .card-elevated,
+:root.dark .card-interactive {
+  background: var(--color-surface);
+  border-color: var(--color-border);
+  color: var(--color-text-primary);
+}
+
+:root.dark .card-interactive:hover {
+  background: var(--color-hover);
+  border-color: var(--color-focus);
+}
+
+:root.dark .input-elevated {
+  background: var(--color-background);
+  border-color: var(--color-border);
+  color: var(--color-text-primary);
+}
+
+:root.dark .input-elevated::placeholder {
+  color: var(--color-text-muted);
+}
+
+:root.dark .input-elevated:focus {
+  border-color: var(--color-focus);
+  box-shadow: 0 0 0 1px var(--color-focus);
+}
+
+:root.dark .nav-item-premium {
+  color: var(--color-text-secondary);
+}
+
+:root.dark .nav-item-premium:hover {
+  color: var(--color-text-primary);
+  background: var(--color-hover);
+}
+
+:root.dark .nav-item-premium.active {
+  color: var(--color-text-primary);
+  background: var(--color-active);
+}
+
+:root.dark .btn-glass,
+:root.dark .btn-outline {
+  background: transparent;
+  border-color: var(--color-border);
+  color: var(--color-text-primary);
+}
+
+:root.dark .btn-glass:hover,
+:root.dark .btn-outline:hover {
+  background: var(--color-hover);
+  border-color: var(--color-border);
+}
+
+:root.dark .skeleton {
+  background: #1f2937;
+}
+
+:root.dark .skeleton::after {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.05) 50%,
+    transparent 100%
+  );
+}
+
+/* ============================================
+   Animations
+   ============================================ */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+  100% { transform: translateY(0px); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
